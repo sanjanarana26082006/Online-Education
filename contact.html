@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - EduLearn</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #004080;
+      padding: 15px 50px;
+      color: #fff;
+    }
+    .navbar h1 {
+      margin: 0;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li {
+      margin-left: 25px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #ffcc00;
+    }
+
+    /* Banner Image */
+    .banner {
+      width: 100%;
+      height: 250px;
+      background: url('images/Contact.jpg') no-repeat center/cover; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 36px;
+      font-weight: bold;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    /* Contact Layout */
+    .contact-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin: 40px auto;
+      max-width: 1100px;
+      padding: 20px;
+    }
+
+    /* Address Section */
+    .address-section {
+      flex: 1;
+      min-width: 300px;
+      margin: 20px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .address-section h2 {
+      color: #004080;
+      margin-bottom: 10px;
+    }
+    .address-section p {
+      margin: 8px 0;
+      font-size: 15px;
+    }
+
+    /* Contact Form */
+    .contact-section {
+      flex: 1;
+      min-width: 300px;
+      margin: 20px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .contact-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #004080;
+    }
+    .contact-section label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    .contact-section input,
+    .contact-section textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .contact-section button {
+      width: 100%;
+      padding: 12px;
+      background: #004080;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .contact-section button:hover {
+      background: #003366;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>GICST Online Education</h1>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="enquiry.html">Enquiry</a></li>
+      <li><a href="career.html">Career</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner">
+    Contact Us
+  </div>
+
+  <!-- Contact Layout -->
+  <div class="contact-container">
+
+    <!-- Address Section -->
+    <div class="address-section">
+      <h2>Head Office</h2>
+      <p>📍 Global Computer Institute, Ground Floor</p>
+      <p>542 Rana Bhawan</p>
+      <p>Lucknow,Uttar Pradesh, India - 226002</p>
+      <p>📞 +91 7007266077</p>
+      <p>✉️ connectwithus@gicst.com</p>
+
+      <h2 style="margin-top:20px;">Branch Office</h2>
+      <p>📍 Global Computer Institute</p>
+      <p>456 Rana Bhawan</p>
+      <p>New Delhi, India - 110001</p>
+      <p>📞 +91 9123456780</p>
+      <p>✉️ branch@gicst.com</p>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-section">
+      <h2>Send Us a Message</h2>
+      <form id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <span class="error" id="nameError"></span>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <span class="error" id="emailError"></span>
+
+        <label for="mobile">Mobile Number</label>
+        <input type="text" id="mobile" placeholder="Enter 10-digit mobile number">
+        <span class="error" id="mobileError"></span>
+
+        <label for="feedback">Feedback</label>
+        <textarea id="feedback" rows="4" placeholder="Enter your feedback"></textarea>
+        <span class="error" id="feedbackError"></span>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 GICST Online Education | All Rights Reserved</p>
+  </footer>
+
+  <!-- JavaScript Validation -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let valid = true;
+
+      // Name Validation
+      let name = document.getElementById("name").value.trim();
+      if (name === "" || !/^[A-Za-z ]+$/.test(name)) {
+        document.getElementById("nameError").innerText = "Please enter a valid name (letters only)";
+        valid = false;
+      } else {
+        document.getElementById("nameError").innerText = "";
+      }
+
+      // Email Validation
+      let email = document.getElementById("email").value.trim();
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText = "Please enter a valid email address";
+        valid = false;
+      } else {
+        document.getElementById("emailError").innerText = "";
+      }
+
+      // Mobile Validation
+      let mobile = document.getElementById("mobile").value.trim();
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        document.getElementById("mobileError").innerText = "Mobile number must be 10 digits";
+        valid = false;
+      } else {
+        document.getElementById("mobileError").innerText = "";
+      }
+
+      // Feedback Validation
+      let feedback = document.getElementById("feedback").value.trim();
+      if (feedback.length < 10) {
+        document.getElementById("feedbackError").innerText = "Feedback must be at least 10 characters";
+        valid = false;
+      } else {
+        document.getElementById("feedbackError").innerText = "";
+      }
+
+      // If all valid
+      if (valid) {
+        alert("Form submitted successfully!");
+        document.getElementById("contactForm").reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Education</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #004080;
+      padding: 15px 50px;
+      color: #fff;
+    }
+    .navbar h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li {
+      margin-left: 25px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #ffcc00;
+    }
+
+    /* Carousel Section */
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+    }
+    .carousel img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .carousel img.active {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>GICST</h1>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="enquiry.html">Enquiry</a></li>
+      <li><a href="career.html">Career</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div>
+
+  <!-- Body Content -->
+<div class="content">
+  <section class="about">
+    <h1>About the Institute</h1>
+    <p>
+      GICST offers a wide range of courses. These include programs for
+      <strong>12th pass / college students</strong>, <strong>engineers</strong>,
+      as well as <strong>short-term skill courses</strong> to improve expertise in specific areas.
+      <br><br>
+      The Institute also has alliances with leading IT companies like
+      <span class="highlight">Sun Microsystems</span>, 
+      <span class="highlight">Oracle</span>, and 
+      <span class="highlight">Red Hat</span> to offer courses leading to
+      industry-recognized certifications.
+    </p>
+
+    <h2>Courses Offered</h2>
+    <ul class="course-list">
+      <li>🌐 GLOBAL Career Course – Become a complete IT professional</li>
+      <li>💻 Career Course – (.NET &amp; Java for B.Sc-IT, BCA, MCA, Engineering students)</li>
+      <li>⏳ Short-term certification courses</li>
+      <li>🎓 Courses for 12th pass &amp; college students</li>
+      <li>⚙️ Specialized programs for engineering students</li>
+      <li>📊 Advanced IT courses</li>
+    </ul>
+
+    <h2>Quality Education</h2>
+    <p>
+      At GICST, <strong>quality education</strong> is the top priority. The institute:
+    </p>
+    <ul class="quality-list">
+      <li>📘 Provides updated curriculum as per industry needs</li>
+      <li>📚 Offers high-quality study material &amp; digital aids</li>
+      <li>👩‍🏫 Trains and certifies faculty regularly</li>
+      <li>🛠️ Supports learning with workshops, projects &amp; assignments</li>
+      <li>💼 Offers workplace skills training for better job placements</li>
+    </ul>
+
+    <h2>Placements</h2>
+    <p>
+      GICST assists students in securing job placements after successful course completion
+      and also provides <strong>recruitment assistance</strong> to companies.
+    </p>
+    <p>
+      Special workshops like <em>Group Discussions, Interview Skills, 
+      Time Management, and Effective Communication</em> are conducted to make students 
+      <strong>job-ready</strong>. Regular job fairs and campus recruitments 
+      further strengthen career opportunities.
+    </p>
+  </section>
+</div>
+
+<style>
+  .content {
+    padding: 40px 80px;
+    background: #ffffff;
+  }
+
+  .about {
+    max-width: 1000px;
+    margin: auto;
+    background: #fdfdfd;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .about h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #004080;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #004080;
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+
+  .about h2 {
+    font-size: 24px;
+    color: #003366;
+    margin-top: 30px;
+    margin-bottom: 10px;
+  }
+
+  .about p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.7;
+    margin-bottom: 15px;
+  }
+
+  .course-list, .quality-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+  }
+
+  .course-list li, .quality-list li {
+    background: #f4f6f9;
+    margin: 8px 0;
+    padding: 12px 16px;
+    border-left: 5px solid #004080;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #222;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .course-list li:hover, .quality-list li:hover {
+    background: #e6f0ff;
+    transform: translateX(5px);
+  }
+
+  .highlight {
+    color: #d35400;
+    font-weight: bold;
+  }
+</style>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 GICST | All Rights Reserved</p>
+  </footer>
+
+  <!-- JavaScript for Carousel -->
+  <script>
+    let currentIndex = 0;
+    const images = document.querySelectorAll(".carousel img");
+    const total = images.length;
+
+    function showNextImage() {
+      images[currentIndex].classList.remove("active");
+      currentIndex = (currentIndex + 1) % total;
+      images[currentIndex].classList.add("active");
+    }
+
+    setInterval(showNextImage, 3000); // Change every 3 seconds
+  </script>
+
+</body>
+</html>

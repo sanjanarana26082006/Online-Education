@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career - EduLearn</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #004080;
+      padding: 15px 50px;
+      color: #fff;
+    }
+    .navbar h1 {
+      margin: 0;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li {
+      margin-left: 25px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #ffcc00;
+    }
+
+    /* Banner */
+    .banner-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Career Section */
+    .career-container {
+      display: flex;
+      max-width: 1000px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .career-left {
+      flex: 1;
+      background: #e6f0ff;
+    }
+    .career-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .career-right {
+      flex: 2;
+      padding: 30px;
+    }
+
+    .career-right h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #004080;
+    }
+    .career-right label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    .career-right input,
+    .career-right select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .career-right .gender {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .career-right button {
+      width: 100%;
+      padding: 12px;
+      background: #004080;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .career-right button:hover {
+      background: #003366;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>GICST Online Education</h1>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="enquiry.html">Enquiry</a></li>
+      <li><a href="career.html">Career</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div>
+
+  <!-- Career Banner -->
+  <img src="images/career.png" alt="Career Banner" class="banner-img">
+
+  <!-- Career Form Section -->
+  <div class="career-container">
+    <!-- Left Image -->
+    <div class="career-left">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Career Opportunities">
+    </div>
+
+    <!-- Right Form -->
+    <div class="career-right">
+      <h2>Apply for Career</h2>
+      <form id="careerForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <span class="error" id="nameError"></span>
+
+        <label for="email">Email ID</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <span class="error" id="emailError"></span>
+
+        <label for="mobile">Mobile Number</label>
+        <input type="text" id="mobile" placeholder="Enter 10-digit mobile number">
+        <span class="error" id="mobileError"></span>
+
+        <label>Gender</label>
+        <div class="gender">
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <span class="error" id="genderError"></span>
+
+        <label for="education">Education</label>
+        <select id="education">
+          <option value="">-- Select Education --</option>
+          <option value="10th">10th</option>
+          <option value="12th">12th</option>
+          <option value="Diploma">Diploma</option>
+          <option value="Graduation">Graduation</option>
+          <option value="Post Graduation">Post Graduation</option>
+          <option value="PhD">PhD</option>
+        </select>
+        <span class="error" id="educationError"></span>
+
+        <label for="experience">Experience (in years)</label>
+        <input type="number" id="experience" placeholder="Enter your experience">
+        <span class="error" id="experienceError"></span>
+
+        <button type="submit">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 GICST Online Education | All Rights Reserved</p>
+  </footer>
+
+  <!-- JavaScript Validation -->
+  <script>
+    document.getElementById("careerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let valid = true;
+
+      // Name Validation
+      let name = document.getElementById("name").value.trim();
+      if (name === "" || !/^[A-Za-z ]+$/.test(name)) {
+        document.getElementById("nameError").innerText = "Please enter a valid name (letters only)";
+        valid = false;
+      } else {
+        document.getElementById("nameError").innerText = "";
+      }
+
+      // Email Validation
+      let email = document.getElementById("email").value.trim();
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText = "Please enter a valid email address";
+        valid = false;
+      } else {
+        document.getElementById("emailError").innerText = "";
+      }
+
+      // Mobile Validation
+      let mobile = document.getElementById("mobile").value.trim();
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        document.getElementById("mobileError").innerText = "Mobile number must be 10 digits";
+        valid = false;
+      } else {
+        document.getElementById("mobileError").innerText = "";
+      }
+
+      // Gender Validation
+      let gender = document.querySelector('input[name="gender"]:checked');
+      if (!gender) {
+        document.getElementById("genderError").innerText = "Please select your gender";
+        valid = false;
+      } else {
+        document.getElementById("genderError").innerText = "";
+      }
+
+      // Education Validation
+      let education = document.getElementById("education").value;
+      if (education === "") {
+        document.getElementById("educationError").innerText = "Please select your education";
+        valid = false;
+      } else {
+        document.getElementById("educationError").innerText = "";
+      }
+
+      // Experience Validation
+      let experience = document.getElementById("experience").value.trim();
+      if (experience === "" || isNaN(experience) || experience < 0) {
+        document.getElementById("experienceError").innerText = "Please enter valid experience (0 or more)";
+        valid = false;
+      } else {
+        document.getElementById("experienceError").innerText = "";
+      }
+
+      // Final Validation
+      if (valid) {
+        alert("Application submitted successfully!");
+        document.getElementById("careerForm").reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

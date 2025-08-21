@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - EduLearn</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #004080;
+      padding: 15px 50px;
+      color: #fff;
+    }
+    .navbar h1 {
+      margin: 0;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li {
+      margin-left: 25px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #ffcc00;
+    }
+
+    /* Enquiry Image */
+    .enquiry-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Contact Form */
+    .contact-section {
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+    .contact-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #004080;
+    }
+    .contact-section label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    .contact-section input,
+    .contact-section textarea,
+    .contact-section select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .contact-section button {
+      width: 100%;
+      padding: 12px;
+      background: #004080;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .contact-section button:hover {
+      background: #003366;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>GICST Online Education</h1>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="enquiry.html">Enquiry</a></li>
+      <li><a href="career.html">Career</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div>
+
+  <!-- Enquiry Image -->
+  <img src="images/enquiry1.jpg" alt="Enquiry" class="enquiry-img">
+
+  <!-- Contact Form -->
+  <div class="contact-section">
+    <h2>Enquiry Form</h2>
+    <form id="enquiryForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <span class="error" id="nameError"></span>
+
+      <label for="email">Email ID</label>
+      <input type="email" id="email" placeholder="Enter your email">
+      <span class="error" id="emailError"></span>
+
+      <label for="mobile">Mobile Number</label>
+      <input type="text" id="mobile" placeholder="Enter 10-digit mobile number">
+      <span class="error" id="mobileError"></span>
+
+      <label for="city">City</label>
+      <select id="city">
+        <option value="">-- Select City --</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Kolkata">Kolkata</option>
+        <option value="Pune">Pune</option>
+        <option value="Ahmedabad">Ahmedabad</option>
+        <option value="Jaipur">Jaipur</option>
+        <option value="Lucknow">Lucknow</option>
+      </select>
+      <span class="error" id="cityError"></span>
+
+      <label for="query">Your Query</label>
+      <textarea id="query" rows="4" placeholder="Enter your query"></textarea>
+      <span class="error" id="queryError"></span>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 GICST Online Education | All Rights Reserved</p>
+  </footer>
+
+  <!-- JavaScript Validation -->
+  <script>
+    document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let valid = true;
+
+      // Name Validation
+      let name = document.getElementById("name").value.trim();
+      if (name === "" || !/^[A-Za-z ]+$/.test(name)) {
+        document.getElementById("nameError").innerText = "Please enter a valid name (letters only)";
+        valid = false;
+      } else {
+        document.getElementById("nameError").innerText = "";
+      }
+
+      // Email Validation
+      let email = document.getElementById("email").value.trim();
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText = "Please enter a valid email address";
+        valid = false;
+      } else {
+        document.getElementById("emailError").innerText = "";
+      }
+
+      // Mobile Validation
+      let mobile = document.getElementById("mobile").value.trim();
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        document.getElementById("mobileError").innerText = "Mobile number must be 10 digits";
+        valid = false;
+      } else {
+        document.getElementById("mobileError").innerText = "";
+      }
+
+      // City Validation
+      let city = document.getElementById("city").value;
+      if (city === "") {
+        document.getElementById("cityError").innerText = "Please select your city";
+        valid = false;
+      } else {
+        document.getElementById("cityError").innerText = "";
+      }
+
+      // Query Validation
+      let query = document.getElementById("query").value.trim();
+      if (query.length < 10) {
+        document.getElementById("queryError").innerText = "Query must be at least 10 characters";
+        valid = false;
+      } else {
+        document.getElementById("queryError").innerText = "";
+      }
+
+      // If all valid
+      if (valid) {
+        alert("Enquiry submitted successfully!");
+        document.getElementById("enquiryForm").reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

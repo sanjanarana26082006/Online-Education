@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Login - EduLearn</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+    }
+
+    /* Header */
+    header {
+      background: #004080;
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Login Section */
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+      padding: 40px;
+    }
+
+    .login-box {
+      display: flex;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .login-left {
+      flex: 1;
+      padding: 40px;
+    }
+
+    .login-left h2 {
+      text-align: center;
+      color: #004080;
+      margin-bottom: 25px;
+    }
+
+    .login-left label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    .login-left input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .login-left button {
+      width: 100%;
+      padding: 12px;
+      background: #004080;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .login-left button:hover {
+      background: #003366;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: -10px;
+      margin-bottom: 10px;
+    }
+
+    .login-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+
+    .login-right img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Menu -->
+  <header>
+    <h1>GICST Online Education</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="enquiry.html">Enquiry</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Login Section -->
+  <div class="login-container">
+    <div class="login-box">
+      <!-- Left side: Form -->
+      <div class="login-left">
+        <h2>Member Login</h2>
+        <form id="loginForm">
+          <label for="email">Email ID</label>
+          <input type="email" id="email" placeholder="Enter your email">
+          <span class="error" id="emailError"></span>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password">
+          <span class="error" id="passwordError"></span>
+
+          <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <!-- Right side: Image -->
+      <div class="login-right">
+        <img src="images/Login.png" alt="Member Login Image">
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 GICST Online Education. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      let email = document.getElementById("email").value.trim();
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText = "Please enter a valid email";
+        valid = false;
+      } else {
+        document.getElementById("emailError").innerText = "";
+      }
+
+      let password = document.getElementById("password").value.trim();
+      let passwordPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{6,}$/;
+      if (!passwordPattern.test(password)) {
+        document.getElementById("passwordError").innerText = "Password must be 6+ chars, include 1 digit & 1 special char";
+        valid = false;
+      } else {
+        document.getElementById("passwordError").innerText = "";
+      }
+
+      if (valid) {
+        alert("Login Successful!");
+        document.getElementById("loginForm").reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
